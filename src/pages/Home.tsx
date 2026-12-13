@@ -96,12 +96,18 @@ export const Home: React.FC = () => {
   const [partnerLogos, setPartnerLogos] = useState<any[]>([]);
   const [marqueeColleges, setMarqueeColleges] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadingAnimationComplete, setLoadingAnimationComplete] = useState(false);
 
   const [applyTarget, setApplyTarget] = useState<{
     id: string | null;
     name: string | null;
     source: string;
   } | null>(null);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setLoadingAnimationComplete(true), 1200);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -202,6 +208,25 @@ export const Home: React.FC = () => {
     if (val === null || val === undefined || val === '') return '—';
     return `₹${val} LPA`;
   };
+
+  if (loading || !loadingAnimationComplete) {
+    return (
+      <main className="premium-loader" role="status" aria-live="polite">
+        <div className="premium-loader__content">
+          <div className="premium-loader__monogram" aria-hidden="true">A</div>
+          <p className="premium-loader__brand">Arthaprakriya</p>
+          <div className="premium-loader__track" aria-hidden="true">
+            <span />
+          </div>
+          <p className="premium-loader__label">
+            <span>LOADING</span>
+            <span className="premium-loader__dots" aria-hidden="true">...</span>
+          </p>
+          <span className="sr-only">Loading home page</span>
+        </div>
+      </main>
+    );
+  }
 
   const rawMarqueeSource: MarqueeItemData[] =
     partnerLogos.length > 0

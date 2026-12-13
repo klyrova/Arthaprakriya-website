@@ -104,6 +104,91 @@
   font-variant-numeric: tabular-nums;
 }
 
+.premium-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at center, rgba(220, 38, 38, 0.09), transparent 55%),
+    #0b0b0b;
+  color: var(--white);
+}
+
+.premium-loader__content {
+  width: min(280px, calc(100vw - 48px));
+  text-align: center;
+}
+
+.premium-loader__monogram {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 18px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: var(--white);
+  font-family: Georgia, serif;
+  font-size: 26px;
+}
+
+.premium-loader__brand {
+  margin: 0 0 30px;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  letter-spacing: 0.04em;
+}
+
+.premium-loader__track {
+  height: 2px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.premium-loader__track span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: var(--red);
+  animation: premium-loader-progress 1.1s ease-in-out infinite;
+}
+
+.premium-loader__label {
+  display: flex;
+  justify-content: center;
+  margin: 14px 0 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+
+.premium-loader__dots {
+  width: 18px;
+  text-align: left;
+  animation: premium-loader-dots 1.1s steps(4, end) infinite;
+  overflow: hidden;
+}
+
+@keyframes premium-loader-progress {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+@keyframes premium-loader-dots {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 18px;
+  }
+}
+
 @media (max-width: 768px) {
   .swiss-grid {
     padding: 2.5rem 1rem;
